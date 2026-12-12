@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FkeNitro – custom Discord profiles, one-click installer</title>
+<meta name="description" content="FkeNitro is a BetterDiscord plugin that builds fake profile customizations: pictures, banners, theme colors, decorations, effects, nameplates, frames and name styles.">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b0c10; --panel:#14161d; --line:#252836; --text:#e8e9ef; --muted:#9a9db0;
+  --a:#7c6cff; --b:#ff5fa8; --ok:#4cc27f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.3px}
+.logo span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:14px}
+nav a:hover{color:var(--text)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:50px 0 70px}
+h1{font-size:clamp(34px,5.5vw,56px);line-height:1.08;letter-spacing:-1.5px;margin:0 0 18px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:18px;margin:0 0 28px;max-width:480px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid var(--line)}
+.btn.main{background:linear-gradient(90deg,var(--a),var(--b));border:0;color:#fff}
+.btn.main:hover{filter:brightness(1.1)}
+.btn.alt{background:var(--panel)}
+.btn.alt:hover{border-color:var(--a)}
+.small{color:var(--muted);font-size:13px;margin-top:14px}
+
+/* profile mock */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;max-width:340px;margin:0 auto;box-shadow:0 30px 80px rgba(124,108,255,.18)}
+.banner{height:110px;background:linear-gradient(120deg,var(--a),var(--b))}
+.avwrap{position:relative;width:96px;height:96px;margin:-48px 0 0 20px}
+.av{position:absolute;inset:8px;border-radius:50%;background:#2b2e3b;border:4px solid var(--panel)}
+.ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--a),var(--b),#ffd166,var(--a));-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%)}
+.cbody{padding:12px 20px 22px}
+.cname{font-weight:800;font-size:20px;background:linear-gradient(90deg,#ffd166,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.ctag{color:var(--muted);font-size:13px}
+.plate{margin-top:14px;padding:9px 12px;border-radius:10px;background:linear-gradient(90deg,rgba(124,108,255,.35),rgba(255,95,168,.2));font-size:13px;color:#fff}
+
+section{padding:50px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;letter-spacing:-.8px;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box b{display:block;margin-bottom:4px}
+.box span{color:var(--muted);font-size:14px}
+.steps{counter-reset:s;display:grid;gap:14px}
+.step{display:flex;gap:16px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--a),var(--b))}
+.step b{display:block}
+.step span{color:var(--muted);font-size:14px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);margin:10px 0 0;font-size:15px}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:13px}
+.warn{background:rgba(232,160,74,.08);border:1px solid rgba(232,160,74,.35);border-radius:12px;padding:14px 16px;color:#e8c08a;font-size:14px;margin-bottom:20px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:20px}nav a{margin-left:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo">Fke<span>Nitro</span></div>
+    <div><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">FAQ</a><a id="repo" href="#">GitHub</a></div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Your Discord profile, <em>fully customized.</em></h1>
+      <p class="lead">Pick a picture, banner, colors, decoration, effect, nameplate, frame and name style. FkeNitro builds the text for you and keeps your choices saved.</p>
+      <div class="btns">
+        <a class="btn main" id="dl" href="#">Download installer</a>
+        <a class="btn alt" href="#install">How it works</a>
+      </div>
+      <div class="small">Windows 10/11 · free · no admin rights needed</div>
+    </div>
+    <div class="card" aria-hidden="true">
+      <div class="banner"></div>
+      <div class="avwrap"><div class="av"></div><div class="ring"></div></div>
+      <div class="cbody">
+        <div class="cname">Your Name</div>
+        <div class="ctag">custom frame · effect · name style</div>
+        <div class="plate">Nameplate preview</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <h2>What you can customize</h2>
+    <p class="sub">Everything lives in one settings panel inside Discord.</p>
+    <div class="grid">
+      <div class="box"><b>Profile picture</b><span>Paste an Imgur link and see a live preview.</span></div>
+      <div class="box"><b>Banner</b><span>Static or animated, with a live preview.</span></div>
+      <div class="box"><b>Theme colors</b><span>Two colors for your profile gradient.</span></div>
+      <div class="box"><b>Avatar decorations</b><span>Searchable catalog, kept up to date.</span></div>
+      <div class="box"><b>Profile effects</b><span>Browse and pick by name.</span></div>
+      <div class="box"><b>Nameplates</b><span>Shown behind your name in lists and DMs.</span></div>
+      <div class="box"><b>Profile frames</b><span>Pick a frame and copy the block.</span></div>
+      <div class="box"><b>Name styles</b><span>14 fonts, 7 effects, custom colors.</span></div>
+    </div>
+    <p class="sub" style="margin-top:24px">Built-in how-to text under every option. Your choices are saved when you close the settings.</p>
+  </section>
+
+  <section id="install">
+    <h2>Install in a minute</h2>
+    <p class="sub">The installer is a normal setup wizard with a progress bar.</p>
+    <div class="steps">
+      <div class="step"><div><b>Download and run the installer</b><span>If Windows SmartScreen warns you, click “More info”, then “Run anyway”. It is unsigned because code-signing certificates cost money.</span></div></div>
+      <div class="step"><div><b>Click through the wizard</b><span>It closes Discord, downloads BetterDiscord from its official release, and adds the plugin.</span></div></div>
+      <div class="step"><div><b>Enable the plugin</b><span>Open Discord, go to Settings › BetterDiscord › Plugins and turn on FkeNitro.</span></div></div>
+      <div class="step"><div><b>Build your profile</b><span>Click the plugin’s settings cog, choose your options, press Copy, and paste the blocks into your About Me and Custom Status.</span></div></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <details><summary>Who can see my profile?</summary><p>Only you and people who run the 3y3 viewer mod. Everyone else just sees invisible text. Discord’s servers can’t render these features for other people.</p></details>
+    <details><summary>Does Discord updating break it?</summary><p>Sometimes an update removes the connection to BetterDiscord. Run the installer again and it’s back.</p></details>
+    <details><summary>How do I uninstall?</summary><p>Windows Settings › Apps › FkeNitro › Uninstall. It also restores Discord to its original state.</p></details>
+    <details><summary>Are my passwords or account touched?</summary><p>No. Everything runs on your PC, in your own user folders. The plugin only generates text for you to copy. The full source is in this repository.</p></details>
+    <details><summary>Where do my settings go?</summary><p>They are stored locally by BetterDiscord. Nothing is uploaded anywhere.</p></details>
+  </section>
+
+  <footer>
+    <div class="warn"><b>Heads up:</b> modifying the Discord client is against Discord’s Terms of Service. You use FkeNitro at your own risk.</div>
+    FkeNitro is not affiliated with or endorsed by Discord Inc. or BetterDiscord. Discord is a trademark of its owner.
+  </footer>
+</div>
+
+<script>
+// Point the buttons at this repository's latest release, based on the page address.
+(function () {
+  var user = "YOUR_USERNAME", repo = "FkeNitro";
+  if (/\.github\.io$/.test(location.hostname)) {
+    user = location.hostname.split(".")[0];
+    var p = location.pathname.split("/")[1];
+    if (p) repo = p;
+  }
+  var base = "https://github.com/" + user + "/" + repo;
+  document.getElementById("dl").href = base + "/releases/latest/download/FkeNitro-Setup.exe";
+  document.getElementById("repo").href = base;
+})();
+</script>
+</body>
+</html>
