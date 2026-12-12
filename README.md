@@ -24,6 +24,9 @@
 - [Troubleshooting](#troubleshooting)
 - [Compatibility](#compatibility)
 - [Disclaimer](#disclaimer)
+- [Contributing](#contributing)
+- [Security](#security)
+- [Changelog](#changelog)
 - [License](#license)
 
 ---
@@ -176,6 +179,18 @@ If your issue isn't covered there, please [open an issue](../../issues/new/choos
 Modifying the Discord client is against Discord's Terms of Service, and using client modifications like BetterDiscord carries an inherent risk to your account. **You use FkeNitro at your own risk.**
 
 FkeNitro is not affiliated with or endorsed by Discord Inc. or BetterDiscord. Discord is a trademark of its owner.
+
+## Contributing
+
+Bug reports, feature requests, and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+## Security
+
+To report a security concern, see [SECURITY.md](SECURITY.md).
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for a history of notable changes.
 
 ## License
 
